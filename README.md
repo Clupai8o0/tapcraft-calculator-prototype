@@ -1,87 +1,61 @@
-# Welcome to React Router!
+# TapCraft Studio Calculator
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A full-featured 3D printing business management application — migrated from Base44 to run entirely on free, open-source tools.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## What Changed (Migration from Base44)
+
+The original app used Base44's proprietary SDK for data storage, authentication, file uploads, and serverless functions. This version replaces all Base44 dependencies with:
+
+- **Dexie.js (IndexedDB)** — All data is stored locally in the browser using IndexedDB via Dexie.js. No external database or server required.
+- **Local Auth** — Authentication is handled locally (auto-authenticated local user). No external auth provider needed.
+- **Local File Storage** — File uploads are stored as base64 data URIs in the browser.
+- **Vite + React** — Standard Vite build tooling with `@` path aliases (replaces `@base44/vite-plugin`).
+
+All UI, pages, components, and functionality are preserved exactly as in the original.
 
 ## Features
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- 3D Printing Cost Calculator with pricing tiers and margins
+- Etsy Fee Calculator with profit analysis
+- Quote Management with PDF export
+- Inventory Management (Filaments, Printers, Hardware, Packaging, Products)
+- CRM (Leads, Contacts, Deals, Tasks, Communications)
+- Social Media Management (Campaigns, Calendar, Library, Analytics)
+- Sales Tracking and Reports
+- Dashboard with business analytics
+- Dark/Light theme support
+- Responsive design
 
 ## Getting Started
 
-### Installation
-
-Install the dependencies:
-
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app will be available at `http://localhost:5173`.
 
 ## Building for Production
 
-Create a production build:
-
 ```bash
 npm run build
+npm run preview
 ```
 
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+## Docker
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+docker build -t tapcraft-calculator .
+docker run -p 3000:3000 tapcraft-calculator
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+## Tech Stack
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+- React 18 + React Router
+- Vite
+- Tailwind CSS + shadcn/ui
+- Dexie.js (IndexedDB)
+- TanStack React Query
+- Recharts
+- Framer Motion
+- jsPDF + html2canvas
